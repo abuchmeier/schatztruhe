@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Schatztruhe „Walla Krise“</title>
+<meta name="description" content="Dreh das Schloss auf, öffne die Truhe und zieh den Token heraus.">
+<meta name="theme-color" content="#06070f">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Schatztruhe „Walla Krise“">
+<meta property="og:description" content="Dreh das Schloss auf, öffne die Truhe und zieh den Token heraus.">
+<meta property="og:url" content="https://abuchmeier.github.io/schatztruhe/">
+<meta property="og:image" content="https://abuchmeier.github.io/schatztruhe/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preload" href="truhe.glb" as="fetch" type="model/gltf-binary" crossorigin="anonymous">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d1c'/%3E%3Crect x='5' y='14' width='22' height='12' rx='1.5' fill='%23e49e00'/%3E%3Cpath d='M5 14c0-6 5-9 11-9s11 3 11 9z' fill='%23f2b21a'/%3E%3Crect x='14' y='12' width='4' height='6' rx='1' fill='%23222'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #06070f; overscroll-behavior: none; touch-action: none;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+  body { position: fixed; left: 0; top: 0; right: 0; bottom: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #ffe7b0; }
+  #buehne { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; cursor: grab; }
+  #buehne.finger { cursor: pointer; }
+  #buehne.zieht { cursor: grabbing; }
+  #blitz { position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none; opacity: 0; will-change: opacity;
+    background: radial-gradient(ellipse at 50% 58%, rgba(255,255,255,1) 0%, rgba(255,240,190,.92) 26%, rgba(255,196,84,.55) 55%, rgba(255,160,40,0) 82%); }
+  #hinweis { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 26px); margin: 0 auto; padding: 0 18px; max-width: 34em; box-sizing: border-box;
+    text-align: center; font-size: 17px; line-height: 1.35; font-weight: 600; letter-spacing: .01em; color: #ffe9b4; pointer-events: none;
+    text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.85), 0 0 26px rgba(255,170,40,.28); opacity: 1; transition: opacity .28s ease; }
+  #hinweis.leer { opacity: 0; }
+  #ton { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); right: calc(env(safe-area-inset-right, 0px) + 12px); width: 46px; height: 46px; padding: 0;
+    border-radius: 50%; border: 1px solid rgba(255,215,130,.38); background: rgba(14,16,34,.62); color: #ffd98a; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); touch-action: manipulation; }
+  #ton:focus-visible { outline: 2px solid #ffd98a; outline-offset: 2px; }
+  #ton svg { width: 24px; height: 24px; display: block; }
+  #ton .wellen { display: block; } #ton .kreuz { display: none; }
+  #ton.aus { color: #9aa0b8; border-color: rgba(160,168,200,.35); }
+  #ton.aus .wellen { display: none; } #ton.aus .kreuz { display: block; }
+  /* Hinweis am Schloss: pulsierende Ringe und ein Pfeil in Drehrichtung */
+  #ring { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease; --g: 64px; will-change: transform; }
+  #ring.an { opacity: 1; }
+  #ring i { position: absolute; left: calc(var(--g) / -2); top: calc(var(--g) / -2); width: var(--g); height: var(--g); box-sizing: border-box; border-radius: 50%;
+    border: 2.5px solid #fff6d8; box-shadow: 0 0 0 1.5px rgba(70,34,0,.55), 0 0 16px rgba(255,214,110,.95), inset 0 0 0 1.5px rgba(70,34,0,.4), inset 0 0 12px rgba(255,214,110,.5); animation: puls 1.7s ease-out infinite; }
+  #ring i + i { animation-delay: .85s; }
+  #ring span { position: absolute; left: calc(var(--g) * -0.8); top: calc(var(--g) * -0.8); width: calc(var(--g) * 1.6); height: calc(var(--g) * 1.6); display: block; }
+  #ring.zu span { transform: scaleX(-1); }
+  #ring svg { width: 100%; height: 100%; display: block; overflow: visible; animation: dreh 1.9s ease-in-out infinite; filter: drop-shadow(0 0 2px rgba(60,28,0,.95)) drop-shadow(0 0 6px rgba(255,190,60,.9)); }
+  @keyframes puls { 0% { transform: scale(.5); opacity: 0; } 22% { opacity: .95; } 100% { transform: scale(1.3); opacity: 0; } }
+  @keyframes dreh { 0% { transform: rotate(35deg); opacity: 0; } 18% { opacity: 1; } 72% { transform: rotate(-70deg); opacity: 1; } 100% { transform: rotate(-88deg); opacity: 0; } }
+  #laden { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #06070f; color: #ffe2a0;
+    font-size: 17px; font-weight: 600; text-align: center; padding: 24px; box-sizing: border-box; transition: opacity .6s ease; }
+  #laden.weg { opacity: 0; pointer-events: none; }
+  #laden .spur { width: min(240px, 60vw); height: 4px; border-radius: 2px; background: rgba(255,215,130,.18); overflow: hidden; }
+  #laden.fehler .spur { display: none; }
+  #balken { width: 4%; height: 100%; background: linear-gradient(90deg, #e49e00, #ffe08a); transition: width .2s ease; }
+  @media (max-height: 420px) { #hinweis { font-size: 15px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); } }
+  @media (prefers-reduced-motion: reduce) { #ring i, #ring svg { animation-duration: 3.4s; } }
+</style>
+</head>
+<body>
+<canvas id="buehne" aria-label="Schatztruhe aus Blech in 3D. Mit dem Finger drehen, das Schloss vorn aufdrehen, dann öffnet sich die Truhe." role="img" tabindex="0"></canvas>
+<div id="blitz" aria-hidden="true"></div>
+<div id="ring" aria-hidden="true"><i></i><i></i><span><svg viewBox="-50 -50 100 100"><path d="M 18 31.2 A 36 36 0 1 0 -35.5 6.3" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/><path d="M -33.2 20.4 L -45.2 6.6 L -26.6 4.2 Z" fill="#fffaf0"/></svg></span></div>
+<div id="hinweis" class="leer" role="status" aria-live="polite"></div>
+<button id="ton" type="button" aria-label="Ton ausschalten" title="Ton ausschalten" aria-pressed="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none"/>
+    <g class="wellen"><path d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path d="M17.9 6.6a7.6 7.6 0 0 1 0 10.8"/></g>
+    <g class="kreuz"><path d="M15.5 9.5l5 5"/><path d="M20.5 9.5l-5 5"/></g>
+  </svg>
+</button>
+<div id="laden"><div id="ladetext">Truhe wird geladen …</div><div class="spur"><div id="balken"></div></div></div>
+<noscript><div style="position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#06070f;color:#ffe2a0;font:600 17px system-ui,sans-serif">Für die Schatztruhe muss JavaScript eingeschaltet sein.</div></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
