@@ -53,6 +53,12 @@
   #laden { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #06070f; color: #ffe2a0;
     font-size: 17px; font-weight: 600; text-align: center; padding: 24px; box-sizing: border-box; transition: opacity .6s ease; }
   #laden.weg { opacity: 0; pointer-events: none; }
+  /* geladen: die Truhe ist schon zu sehen, ein Tipp startet (und gibt am Handy den Ton frei) */
+  #laden.bereit { background: rgba(6,7,15,.58); cursor: pointer; touch-action: manipulation; }
+  #laden.bereit .spur { display: none; }
+  #laden.bereit #ladetext { font-size: 21px; padding: 15px 30px; border-radius: 999px; border: 1.5px solid rgba(255,215,130,.8); background: rgba(14,16,34,.78); color: #ffe9b4;
+    box-shadow: 0 0 26px rgba(255,190,60,.4); animation: start 1.6s ease-in-out infinite; }
+  @keyframes start { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
   #laden .spur { width: min(240px, 60vw); height: 4px; border-radius: 2px; background: rgba(255,215,130,.18); overflow: hidden; }
   #laden.fehler .spur { display: none; }
   #balken { width: 4%; height: 100%; background: linear-gradient(90deg, #e49e00, #ffe08a); transition: width .2s ease; }
@@ -74,6 +80,6 @@
 </button>
 <div id="laden"><div id="ladetext">Truhe wird geladen …</div><div class="spur"><div id="balken"></div></div></div>
 <noscript><div style="position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#06070f;color:#ffe2a0;font:600 17px system-ui,sans-serif">Für die Schatztruhe muss JavaScript eingeschaltet sein.</div></noscript>
-<script src="app.js?v=2" defer></script>
+<script src="app.js?v=3" defer></script>
 </body>
 </html>
